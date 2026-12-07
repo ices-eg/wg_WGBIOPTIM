@@ -1,11 +1,14 @@
-#### determining stable modes/antimodes
-#### dataTable: data, already aggregated, 
-#### e.g. by year, or year/quarter, or yer/quarter/metier, etc.
-#### dataTable have to include: 
-####  - column with pattern "length" or "age"
-####  - column with pattern "n_" ("n_individuals" or something like this)
-
-
+#' Determining stable modes/antimodes
+#'
+#' @param dataTable data, already aggregated
+#' @param allowed_shift
+#'
+#' @return table with local modes/antimodes
+#' 
+#' @export
+#'
+#' @examples
+#' findLocalModesAnimodes(data_list_aggregated[[1]])
 findLocalModesAnimodes <- function(dataTable, allowed_shift = NULL)
 {
   
