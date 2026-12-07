@@ -1,9 +1,9 @@
-isurvey<-"BTS"
-iyears<-2021
-iquarters<-1:4
-icountry<-"BE"
+#isurvey<-"BTS"
+#iyears<-2021
+#iquarters<-1:4
+#icountry<-"BE"
 
-dataDATRAStoSampleOptim("NS-IBTS",2021,1:4,"NL")
+#dataDATRAStoSampleOptim("NS-IBTS",2021,1:4,"NL")
 
 #' dataDATRAStoSampleOptim
 #'
