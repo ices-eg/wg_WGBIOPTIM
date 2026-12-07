@@ -1,4 +1,4 @@
-#' dataAggregation
+#' data aggregation
 #'
 #' @param dataList list of data tables
 #' @param variable 'length' or 'age'
@@ -10,7 +10,8 @@
 #' 
 #' @export
 #'
-#' @examples dataAggregation(data_list, aggregating_vars=c("year", "quarter"))
+#' @examples
+#' dataAggregation(data_list, aggregating_vars=c("year", "quarter"))
 dataAggregation <- function(dataList, 
                             variable = "length", 
                             aggregating_vars = NULL, 
