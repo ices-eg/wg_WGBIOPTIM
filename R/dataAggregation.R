@@ -1,4 +1,4 @@
-#' Function to aggregate data at specific level
+#' dataAggregation
 #'
 #' @param dataList list of data tables
 #' @param variable 'length' or 'age'
@@ -7,6 +7,7 @@
 #' @param binwidth_vec binwidth for each species
 #'
 #' @return aggregated data
+#' 
 #' @export
 #'
 #' @examples dataAggregation(data_list, aggregating_vars=c("year", "quarter"))
