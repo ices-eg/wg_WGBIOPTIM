@@ -1,3 +1,11 @@
+#' Function to aggregate data at specific level
+#'
+#' @param dataList list of data tables
+#'
+#' @return aggregated data
+#' @export
+#'
+#' @examples dataAggregation(data_list, aggregating_vars=c("year", "quarter"))
 dataAggregation <- function(dataList, 
                             variable = "length", 
                             aggregating_vars = NULL, 
