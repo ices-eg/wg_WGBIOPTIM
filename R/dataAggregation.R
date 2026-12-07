@@ -1,6 +1,10 @@
 #' Function to aggregate data at specific level
 #'
 #' @param dataList list of data tables
+#' @param variable 'length' or 'age'
+#' @param aggregating_vars aggregating level
+#' @param species_vec species
+#' @param binwidth_vec binwidth for each species
 #'
 #' @return aggregated data
 #' @export
