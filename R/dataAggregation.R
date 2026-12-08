@@ -1,6 +1,6 @@
 #' Data aggregation to a specific level
 #'
-#' @param dataList list of data tables (sampleData, lengthData, biologicalData)
+#' @param dataList list of data tables (sampleData, lengthData, biologicalData) created by the function masterTable() from RDBES object
 #' @param variable 'length' or 'age'
 #' @param aggregating_vars aggregating level
 #' @param species_vec species vector (all species if NULL)
