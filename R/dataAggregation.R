@@ -1,32 +1,32 @@
 #' Data aggregation to a specific level
 #'
 #' @param dataList list of data tables (sampleData, lengthData, biologicalData) created by the function masterTable() from RDBES object
-#' @param variable 'length' or 'age'
+#' @param variable 'length' (lengthData) or 'age' (biologicalData)
 #' @param aggregating_vars aggregating level
 #' @param species_vec species vector (all species if NULL)
 #' @param binwidth_vec bin width vector for each species (1 cm if NULL)
 #'
-#' @return aggregated data
-#' 
+#' @return dataAggregated list of aggregated data, for each species at the defined by aggregating_vars aggregation level
+#'
 #' @export
 #'
 #' @examples
 #' dataAggregation(data_list, aggregating_vars=c("year", "quarter"))
-dataAggregation <- function(dataList, 
-                            variable = "length", 
-                            aggregating_vars = NULL, 
-                            species_vec = NULL, 
+dataAggregation <- function(dataList,
+                            variable = "length",
+                            aggregating_vars = NULL,
+                            species_vec = NULL,
                             binwidth_vec = NULL)
-  
+
 {
 
   if (variable == "age")
   {
-  
+
   var_name <- "age"
   variable_table <- subset(dataList$biologicalData, BVtypeMeas=="Age")%>%
     mutate(variable_defined = BVvalueMeas)
-  
+
   } else
   {
   var_name <- "length_class_cm"
@@ -55,7 +55,7 @@ variable_table <- variable_table%>%
   rename(!!sym(var_name) := variable_defined)
 
 
-if (is.null(aggregating_vars)) group_vars <- c("species", var_name) else 
+if (is.null(aggregating_vars)) group_vars <- c("species", var_name) else
   group_vars <- c("species", aggregating_vars, var_name)
 
 
@@ -77,22 +77,22 @@ bin_lookup <- setNames(binwidth_vec, species_vec)
 data_agg_list <- list()
 
 
-for (i in 1:length(species_vec)) 
+for (i in 1:length(species_vec))
   {
-  
+
   current_species <- species_vec[i]
   current_bw <- as.numeric(bin_lookup[current_species])
-  
+
   variable_table_sub <- variable_table%>%dplyr::filter(species == current_species)
-  
-  if (nrow(variable_table_sub) == 0) next 
-  
-  if (current_bw > 1) 
+
+  if (nrow(variable_table_sub) == 0) next
+
+  if (current_bw > 1)
     {
     new_col_name <- paste0(var_name, "_bin")
     group_vars_bin <- c(setdiff(group_vars, var_name), new_col_name)
-    
-    apply_binning <- function(data) 
+
+    apply_binning <- function(data)
       {
       if (is.null(data) || nrow(data) == 0) return(NULL)
       if (grepl("length", var_name)) {
@@ -105,10 +105,10 @@ for (i in 1:length(species_vec))
         arrange(across(all_of(group_vars_bin))) %>%
         rename(!!var_name := !!sym(new_col_name))
     }
-    
+
     variable_table_aggregated <- apply_binning(variable_table_sub)%>%
       mutate(bw = current_bw)
-  
+
     } else
     {
     variable_table_aggregated <- variable_table_sub%>%
@@ -116,10 +116,10 @@ for (i in 1:length(species_vec))
     arrange(across(all_of(group_vars)))%>%
     mutate(bw = current_bw)
     }
-      
+
   data_agg_list[[i]] <- variable_table_aggregated
-  
-  } 
+
+  }
 
 return(dataAggregated = data_agg_list)
 
