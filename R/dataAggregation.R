@@ -3,7 +3,7 @@
 #' @param dataList list of data tables (sampleData, lengthData, biologicalData)
 #' @param variable 'length' or 'age'
 #' @param aggregating_vars aggregating level
-#' @param species_vec species vector (all species )
+#' @param species_vec species vector (all species if NULL)
 #' @param binwidth_vec bin width vector for each species (1 cm if NULL)
 #'
 #' @return aggregated data
