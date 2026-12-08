@@ -5,18 +5,29 @@ export(MWCV)
 export(Maturity_ogive)
 export(average_of)
 export(cdf_adv)
+export(cv_length)
+export(dataAggregation)
+export(dataDATRAStoRDB)
+export(dataDATRAStoSampleOptim)
 export(dataRDBEStoRDB)
+export(findLocalModesAnimodes)
 export(make_summary_numeric)
+export(masterTable)
 export(mature)
+export(mean_age_at_length)
 importFrom(grDevices,dev.new)
-importFrom(graphics,legend)
-importFrom(graphics,mtext)
-importFrom(graphics,par)
-importFrom(stats,aggregate)
-importFrom(stats,binomial)
-importFrom(stats,dist)
-importFrom(stats,ecdf)
-importFrom(stats,glm)
-importFrom(stats,knots)
-importFrom(stats,median)
-importFrom(stats,sd)
+importFrom(graphics,
+  legend,
+  mtext,
+  par
+)
+importFrom(stats,
+  aggregate,
+  binomial,
+  dist,
+  ecdf,
+  glm,
+  knots,
+  median,
+  sd
+)
