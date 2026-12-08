@@ -13,7 +13,7 @@ dataAggregation(
 )
 }
 \arguments{
-\item{dataList}{list of data tables (sampleData, lengthData, biologicalData)}
+\item{dataList}{list of data tables (sampleData, lengthData, biologicalData) created by the function masterTable() from RDBES object}
 
 \item{variable}{'length' or 'age'}
 
