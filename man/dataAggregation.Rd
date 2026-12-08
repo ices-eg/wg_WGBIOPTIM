@@ -2,7 +2,7 @@
 % Please edit documentation in R/dataAggregation.R
 \name{dataAggregation}
 \alias{dataAggregation}
-\title{data aggregation}
+\title{Data aggregation to a specific level}
 \usage{
 dataAggregation(
   dataList,
@@ -13,21 +13,21 @@ dataAggregation(
 )
 }
 \arguments{
-\item{dataList}{list of data tables}
+\item{dataList}{list of data tables (sampleData, lengthData, biologicalData)}
 
 \item{variable}{'length' or 'age'}
 
 \item{aggregating_vars}{aggregating level}
 
-\item{species_vec}{species}
+\item{species_vec}{species vector (all species if NULL)}
 
-\item{binwidth_vec}{binwidth for each species}
+\item{binwidth_vec}{bin width vector for each species (1 cm if NULL)}
 }
 \value{
 aggregated data
 }
 \description{
-data aggregation
+Data aggregation to a specific level
 }
 \examples{
 dataAggregation(data_list, aggregating_vars=c("year", "quarter"))
